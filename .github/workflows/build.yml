@@ -1,0 +1,24 @@
+"""
+Baut aus sprachassistent_app.py ein eigenständiges Programm
+(Windows: Sprachassistent.exe, macOS: Sprachassistent.app, Linux: Binärdatei).
+
+Vorher einmal:  pip install -r requirements.txt pyinstaller
+Dann:           python bauen.py
+Ergebnis liegt im Ordner "dist".
+"""
+import platform
+import subprocess
+import sys
+
+args = [
+    sys.executable, "-m", "PyInstaller", "sprachassistent_app.py",
+    "--name", "Sprachassistent",
+    "--windowed",
+    "--noconfirm",
+    "--collect-all", "speech_recognition",
+]
+if platform.system() != "Darwin":
+    args.append("--onefile")
+
+subprocess.check_call(args)
+print("\nFertig! Das Programm liegt im Ordner 'dist'.")
